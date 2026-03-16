@@ -8,22 +8,22 @@ https://github.com/user-attachments/assets/bd43abca-537c-4d5d-9ae1-df1ec05362a9
 
 | Endpoint | Source File |
 |---|---|
-| OIDC Discovery `/.well-known/openid-configuration` | [app/routes/[.]well-known.openid-configuration.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/%5B.%5Dwell-known.openid-configuration.tsx) |
-| JWKS `/.well-known/jwks.json` | [app/routes/[.]well-known.jwks[.]json.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/%5B.%5Dwell-known.jwks%5B.%5Djson.tsx) |
-| Authorization `/authorize` | [app/routes/authorize.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/authorize.tsx) |
-| Token `/token` (POST) | [app/routes/token.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/token.tsx) |
-| UserInfo `/userinfo` | [app/routes/userinfo.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/userinfo.tsx) |
-| Login UI `/login` | [app/routes/login.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/login.tsx) |
-| End Session `/logout` | [app/routes/logout.tsx](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/routes/logout.tsx) |
+| OIDC Discovery `/.well-known/openid-configuration` | [app/routes/[.]well-known.openid-configuration.tsx](../blob/main/app/routes/%5B.%5Dwell-known.openid-configuration.tsx) |
+| JWKS `/.well-known/jwks.json` | [app/routes/[.]well-known.jwks[.]json.tsx](../blob/main/app/routes/%5B.%5Dwell-known.jwks%5B.%5Djson.tsx) |
+| Authorization `/authorize` | [app/routes/authorize.tsx](../blob/main/app/routes/authorize.tsx) |
+| Token `/token` (POST) | [app/routes/token.tsx](../blob/main/app/routes/token.tsx) |
+| UserInfo `/userinfo` | [app/routes/userinfo.tsx](../blob/main/app/routes/userinfo.tsx) |
+| Login UI `/login` | [app/routes/login.tsx](../blob/main/app/routes/login.tsx) |
+| End Session `/logout` | [app/routes/logout.tsx](../blob/main/app/routes/logout.tsx) |
 
 Core OIDC logic (JWT signing with RS256, key generation, token building) lives in:
 
 | File | Role |
 |---|---|
-| [app/lib/oidc.server.ts](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/lib/oidc.server.ts) | OIDC helpers — ID token / access token construction |
-| [app/lib/keys.server.ts](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/lib/keys.server.ts) | RSA key-pair generation and JWKS export |
-| [app/lib/store.server.ts](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/lib/store.server.ts) | In-memory authorization code store |
-| [app/lib/session.server.ts](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/app/lib/session.server.ts) | Remix session management |
+| [app/lib/oidc.server.ts](../blob/main/app/lib/oidc.server.ts) | OIDC helpers — ID token / access token construction |
+| [app/lib/keys.server.ts](../blob/main/app/lib/keys.server.ts) | RSA key-pair generation and JWKS export |
+| [app/lib/store.server.ts](../blob/main/app/lib/store.server.ts) | In-memory authorization code store |
+| [app/lib/session.server.ts](../blob/main/app/lib/session.server.ts) | Remix session management |
 
 > **Authentication is intentionally dummy** — any email and password are accepted. This is a testing tool only.
 
@@ -46,8 +46,8 @@ https://github.com/user-attachments/assets/d8c95029-a021-49e2-bbb9-693a862bcebe
 
 | File | Description |
 |---|---|
-| [theme/custom_liquid_for_custom_login_page.liquid](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/theme/custom_liquid_for_custom_login_page.liquid) | Custom Liquid block — renders a registration form (logged-out) or a welcome screen (logged-in) |
-| [theme/header_liquid_for_custom_login_page.liquid](https://github.com/shopify-apac-ts/open_id_connect_sso_sample/blob/main/theme/header_liquid_for_custom_login_page.liquid) | Header section snippet — three variants for redirecting the account icon |
+| [theme/custom_liquid_for_custom_login_page.liquid](../blob/main/theme/custom_liquid_for_custom_login_page.liquid) | Custom Liquid block — renders a registration form (logged-out) or a welcome screen (logged-in) |
+| [theme/header_liquid_for_custom_login_page.liquid](../blob/main/theme/header_liquid_for_custom_login_page.liquid) | Header section snippet — three variants for redirecting the account icon |
 
 ## How It Works
 
