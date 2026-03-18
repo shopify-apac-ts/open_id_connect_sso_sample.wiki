@@ -70,9 +70,18 @@ https://github.com/user-attachments/assets/d8c95029-a021-49e2-bbb9-693a862bcebe
 | New Customer Accounts overview (Help Center) | https://help.shopify.com/en/manual/customers/customer-accounts/new-customer-accounts |
 | Hydrogen with Account Component — BYOS (Developer Docs) | https://shopify.dev/docs/storefronts/headless/bring-your-own-stack/hydrogen-with-account-component |
 
+---
 
+# Redirect-Only Customization Demo
+
+This variant keeps the standard New Customer Accounts login UI as-is, and only changes the **post-login destination** via `return_to`. No custom page is needed.
 
 https://github.com/user-attachments/assets/13fa7853-f167-43f9-8488-9ac852bce80e
+
+## How It Works
+
+The header snippet redirects the account icon directly to `/customer_authentication/login` with a `return_to` parameter:
+
 
 
 
