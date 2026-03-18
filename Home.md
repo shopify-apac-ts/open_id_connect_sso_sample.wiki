@@ -69,3 +69,10 @@ https://github.com/user-attachments/assets/d8c95029-a021-49e2-bbb9-693a862bcebe
 | Login with Shopify themes (Developer Docs) | https://shopify.dev/docs/storefronts/themes/login |
 | New Customer Accounts overview (Help Center) | https://help.shopify.com/en/manual/customers/customer-accounts/new-customer-accounts |
 | Hydrogen with Account Component — BYOS (Developer Docs) | https://shopify.dev/docs/storefronts/headless/bring-your-own-stack/hydrogen-with-account-component |
+
+
+
+https://github.com/user-attachments/assets/13fa7853-f167-43f9-8488-9ac852bce80e
+
+
+
