@@ -1,10 +1,10 @@
 # Scratch Built OIDC SSO Demo
 
-This sample implements an **OpenID Connect (OIDC) Identity Provider** from scratch using Node.js + Remix, for testing Shopify's [Customer Account SSO](https://help.shopify.com/en/manual/customers/customer-accounts/new-customer-accounts/custom-sso) integration.
-
 https://github.com/user-attachments/assets/bd43abca-537c-4d5d-9ae1-df1ec05362a9
 
-## OIDC Endpoints
+## Source Files
+
+**OIDC Endpoints**
 
 | Endpoint | Source File |
 |---|---|
@@ -16,16 +16,17 @@ https://github.com/user-attachments/assets/bd43abca-537c-4d5d-9ae1-df1ec05362a9
 | Login UI `/login` | [app/routes/login.tsx](../blob/main/app/routes/login.tsx) |
 | End Session `/logout` | [app/routes/logout.tsx](../blob/main/app/routes/logout.tsx) |
 
-Core OIDC logic (JWT signing with RS256, key generation, token building) lives in:
+**Core Files**
 
 | File | Role |
 |---|---|
 | [app/lib/oidc.server.ts](../blob/main/app/lib/oidc.server.ts) | OIDC helpers — ID token / access token construction |
 | [app/lib/keys.server.ts](../blob/main/app/lib/keys.server.ts) | RSA key-pair generation and JWKS export |
-| [app/lib/store.server.ts](../blob/main/app/lib/store.server.ts) | In-memory authorization code store |
+| [app/lib/store.server.ts](../blob/main/app/lib/store.server.ts) | In-memory authorization code and profile store |
 | [app/lib/session.server.ts](../blob/main/app/lib/session.server.ts) | Remix session management |
+| [app/lib/admin-api.server.ts](../blob/main/app/lib/admin-api.server.ts) | Shopify Admin API helpers (GID → email, customer update) |
 
-> **Authentication is intentionally dummy** — any email and password are accepted. This is a testing tool only.
+See [README](../blob/main/README.md) and [ARCHITECTURE.md](../blob/main/ARCHITECTURE.md) for setup and technical details.
 
 ## Shopify References
 
@@ -38,8 +39,6 @@ Core OIDC logic (JWT signing with RS256, key generation, token building) lives i
 
 # Custom Login Page for OIDC Demo
 
-This sample shows how to build a **branded login/registration page** inside a Shopify theme, using the New Customer Accounts `/customer_authentication/login` endpoint with pre-filled hints — without touching the OIDC provider.
-
 https://github.com/user-attachments/assets/d8c95029-a021-49e2-bbb9-693a862bcebe
 
 ## Source Files
@@ -49,18 +48,7 @@ https://github.com/user-attachments/assets/d8c95029-a021-49e2-bbb9-693a862bcebe
 | [theme/custom_liquid_for_custom_login_page.liquid](../blob/main/theme/custom_liquid_for_custom_login_page.liquid) | Custom Liquid block — renders a registration form (logged-out) or a welcome screen (logged-in) |
 | [theme/header_liquid_for_custom_login_page.liquid](../blob/main/theme/header_liquid_for_custom_login_page.liquid) | Header section snippet — three variants for redirecting the account icon |
 
-## How It Works
-
-1. The **header snippet** redirects the account icon to `/pages/custom-login-page` (a theme page).
-2. The **Custom Liquid block** checks `{% if customer %}`:
-   - **Logged in** → shows the customer's name, email, and links to their profile and logout.
-   - **Not logged in** → shows a registration form.
-3. On form submit, JavaScript redirects to `/customer_authentication/login` with:
-   - `login_hint` — pre-fills the email in the New Customer Accounts flow
-   - `login_hint_mode=submit` — auto-advances past the email entry step
-   - `return_to` — brings the customer back to `/pages/custom-login-page` after login/signup
-
-> **Prerequisite**: The store must have **New Customer Accounts** enabled. The `/customer_authentication/login` endpoint is only available when New Customer Accounts is active.
+See [theme/README.md](../blob/main/theme/README.md) for setup and implementation details.
 
 ## Shopify References
 
@@ -74,14 +62,19 @@ https://github.com/user-attachments/assets/d8c95029-a021-49e2-bbb9-693a862bcebe
 
 # Redirect-Only Customization Demo
 
-This variant keeps the standard New Customer Accounts login UI as-is, and only changes the **post-login destination** via `return_to`. No custom page is needed.
-
 https://github.com/user-attachments/assets/13fa7853-f167-43f9-8488-9ac852bce80e
 
-## How It Works
+## Source Files
 
-The header snippet redirects the account icon directly to `/customer_authentication/login` with a `return_to` parameter:
+| File | Description |
+|---|---|
+| [theme/header_liquid_for_custom_login_page.liquid](../blob/main/theme/header_liquid_for_custom_login_page.liquid) | Header section snippet — variant 3: standard login UI with custom `return_to` redirect |
 
+See [theme/README.md](../blob/main/theme/README.md) for setup and implementation details.
 
+## Shopify References
 
-
+| Topic | Link |
+|---|---|
+| Login with Shopify themes (Developer Docs) | https://shopify.dev/docs/storefronts/themes/login |
+| New Customer Accounts overview (Help Center) | https://help.shopify.com/en/manual/customers/customer-accounts/new-customer-accounts |
